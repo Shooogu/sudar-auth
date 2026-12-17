@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudar — Verifikacija emaila</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0e0e15;
+      color: #ffffff;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: #171722;
+      border: 1px solid #29293b;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .badge {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    p {
+      margin: 0 0 18px;
+      color: #b4b4c8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="icon" class="badge">✅</div>
+    <h1 id="title">Verificirali ste — idite nazad na aplikaciju</h1>
+    <p id="desc">
+      Vaš email je uspješno potvrđen. Zatvorite ovaj prozor, vratite se u Sudar aplikaciju i prijavite se.
+    </p>
+    <a id="openAppBtn" class="btn" href="#">Otvori aplikaciju</a>
+  </div>
+
+  <script>
+    (function () {
+      const hash = window.location.hash || "";
+      const query = window.location.search || "";
+      const params = new URLSearchParams(hash.replace(/^#/, "") || query.replace(/^\?/, ""));
+      const errCode = params.get("error_code");
+      const errDesc = params.get("error_description");
+
+      const iconEl = document.getElementById("icon");
+      const titleEl = document.getElementById("title");
+      const descEl = document.getElementById("desc");
+      const btnEl = document.getElementById("openAppBtn");
+
+      // Ako imaš custom scheme u app.json (npr. "sudar://"), možeš ga staviti ovdje:
+      const customSchemeUrl = "sudar://";
+      btnEl.href = customSchemeUrl;
+
+      if (errCode || errDesc) {
+        // Često se desi da mail klijent ili skener linka dvaput otvori link pa drugi put vrati otp_expired
+        iconEl.textContent = "ℹ️";
+        titleEl.textContent = "Verifikacija je već obrađena ili je link istekao";
+        descEl.textContent =
+          "Ako ste već kliknuli na link, idite nazad na Sudar aplikaciju i pokušajte se prijaviti. U suprotnom zatražite novi verifikacioni mail.";
+      }
+    })();
+  </script>
+</body>
+</html>
